@@ -44,7 +44,7 @@ async function revela() {
   const r = pt.H * ROSTO[L ? 0 : 1] * (L ? 1.5 : 1.9); x.save(); x.translate(bw * (L ? .5 : .53), bh * (L ? .56 : .62)); x.scale(.86, 1.12); const g = x.createRadialGradient(0, 0, r * .5, 0, 0, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(-bw * 2, -bh * 2, bw * 4, bh * 4); x.restore(); temFoto = true; pede();
 }
 const topoH1 = () => $('h1').getBoundingClientRect().top - $('#inicio').getBoundingClientRect().top;
-const relogio = (x, h) => { const L = largo(), px = L ? Math.min(pt.W * .148, pt.H * .3) : pt.W * .27; x.font = `800 semi-expanded ${px}px Archivo, Arial, sans-serif`; try { x.letterSpacing = `${-px * .06}px`; } catch { /* antigo */ } x.textAlign = 'left'; x.fillStyle = '#fff'; x.fillText(h, beira() - px * .05, L ? Math.min(pt.H * .47, topoH1() - 34) : topoH1() - 16); };
+let topoUsado = 0; const relogio = (x, h) => { topoUsado = topoH1(); const L = largo(), px = L ? Math.min(pt.W * .148, pt.H * .3) : pt.W * .27; x.font = `800 semi-expanded ${px}px Archivo, Arial, sans-serif`; try { x.letterSpacing = `${-px * .06}px`; } catch { /* antigo */ } x.textAlign = 'left'; x.fillStyle = '#fff'; x.fillText(h, beira() - px * .05, L ? Math.min(pt.H * .47, topoH1() - 34) : topoH1() - 16); };
 const FORMAS = {
   async inicio(h = '22:47') {
     const i = await carrega('inicio'), L = largo(), hx = L ? pt.H * 1.02 : pt.H * .56, w = hx * i.width / i.height, n1 = Math.floor(pt.N * .3);
@@ -81,7 +81,8 @@ async function mostraTexto(t) { // o que a pessoa digita vira pontos na hora
   if (pt.nulo) return; const f = texto(t), era = dono === 'texto' && ultima; dono = 'texto'; if (era) { const a = extraA; extraA = extraB; extraB = a; } extraB = pt.guardar(f, extraB); pt.par[3] = null; pt.liga(3, extraB); if (extraA && era) { pt.par[2] = null; pt.liga(2, extraA); pt.m = 0; anima('m', 1, 420); } else { pt.par[2] = null; pt.liga(2, extraB); pt.m = 1; } ultima = t; if (pt.o < 1) anima('o', 1, 650); pede();
 }
 function soltaTexto() { if (dono !== 'texto') return; ultima = null; anima('o', 0, 800).then(() => { if (dono === 'texto' && !ultima) dono = null; }); }
-function estado() { let i = 0; const H = pt.H; marcas.forEach((m, j) => { if (m.el.offsetHeight && m.el.getBoundingClientRect().top < H) i = j; }); let a = i - 1; while (a >= 0 && !marcas[a].el.offsetHeight) a--; const k = a < 0 ? 1 : lim((H - marcas[i].el.getBoundingClientRect().top) / (H * .92)); return [marcas[Math.max(0, a)], marcas[i], k]; }
+// a troca é medida pela altura da primeira parte, não pela do desenho: no topo da página o começo fica sempre inteiro, com ou sem a barra do navegador
+const inicio = $('#inicio'); function estado() { let i = 0; const H = Math.min(pt.H, inicio.offsetHeight || pt.H) - 3; /* 3 px de folga: a altura das partes pode ter fração de pixel */ marcas.forEach((m, j) => { if (m.el.offsetHeight && m.el.getBoundingClientRect().top < H) i = j; }); let a = i - 1; while (a >= 0 && !marcas[a].el.offsetHeight) a--; const k = a < 0 ? 1 : lim((H - marcas[i].el.getBoundingClientRect().top) / (H * .92)); return [marcas[Math.max(0, a)], marcas[i], k]; }
 // parte mais alta que a tela: a forma escurece enquanto o texto passa por cima
 const sobra = m => { const r = m.el.getBoundingClientRect(); return (r.height > pt.H * 1.2 && ['nexus', 'servico', 'final'].includes(m.f)) || (m.f === 'sobre' && !largo()) ? 1 - .84 * lim(-r.top / (pt.H * .22)) : 1; };
 function quadroP(n) {
@@ -95,6 +96,12 @@ if (!pt.nulo) {
   addEventListener('pointerdown', e => { if (!calmo && !e.target.closest('dialog,.doca')) bate(e.clientX, e.clientY); });
   let tw, lw = innerWidth, lh = innerHeight; addEventListener('resize', () => { if (innerWidth === lw && (innerHeight === lh || matchMedia('(pointer:coarse)').matches)) return; clearTimeout(tw); tw = setTimeout(async () => { lw = innerWidth; lh = innerHeight; pt.medir(); for (const k of [...new Set(marcas.map(m => m.f))]) await monta(k); revela().catch(() => {}); pede(); }, 250); });
   addEventListener('contextmenu', () => { pt.toqueAlvo = 0; });
+  // no celular, o navegador pode abrir a página com uma altura e ajustar logo depois: parado no topo, confere se as horas ainda estão acima do título
+  let tc; const confere = () => { clearTimeout(tc); tc = setTimeout(async () => {
+    if (scrollY > 5 || !matchMedia('(pointer:coarse)').matches || innerWidth !== lw || !bufs.inicio) return; const H = pt.H; pt.medir();
+    if (Math.abs(pt.H - H) > 2) { for (const k of new Set(['inicio', ...marcas.map(m => m.f)])) if (bufs[k]) await monta(k); revela().catch(() => {}); } else if (Math.abs(topoH1() - topoUsado) > 2) troca('inicio'); pede();
+  }, 160); };
+  new ResizeObserver(confere).observe(inicio); for (const e of ['resize', 'load', 'scroll']) addEventListener(e, confere, { passive: true });
 }
 function bate(x, y) { if (pt.nulo || calmo) return; pt.centro = [x - pt.W / 2, y - pt.H / 2]; pt.onda = .001; anima('onda', 1, 1300).then(() => { pt.onda = 0; }); }
 
