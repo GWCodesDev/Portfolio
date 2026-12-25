@@ -14,3 +14,4 @@ header{display:flex;justify-content:space-between;align-items:center;gap:20px;pa
 footer{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;align-items:center;padding:26px var(--lado);font-size:16px}
 .creditos{max-width:46em;padding:20px var(--lado) 70px}.creditos h1{min-height:0;margin:24px 0}.creditos ul{display:grid;gap:10px;margin-top:22px}
 @media (max-width:860px){header p{font-size:16px}#form,.entrega{grid-template-columns:minmax(0,1fr)}.mesa{position:relative;height:min(94vw,56svh);min-height:0;margin:0 calc(var(--lado)*-.5)}h1{font-size:clamp(46px,14vw,84px);min-height:0}.zap{position:static}.conta{padding:11px 16px}.conta output{font-size:31px}.conta span{display:block;font-size:15px;line-height:1.25}.botao{padding:0 22px}.sabores button{grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px}.sabores canvas{width:56px;height:56px}}
+footer{--assina-f:#5e4210;--assina:#1d1206}

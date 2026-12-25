@@ -22,13 +22,14 @@ export function criar(tela, { calmo }) {
   const N = innerWidth > 900 ? 120000 : 52000, ordem = new Uint32Array(N); for (let i = 0; i < N; i++) ordem[i] = i; for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
   const sem = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sem); gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: N }, () => Math.random()), gl.STATIC_DRAW); gl.enableVertexAttribArray(A('s')); gl.vertexAttribPointer(A('s'), 1, gl.FLOAT, false, 0, 0);
   const e = { W: 0, H: 0, N, desenha: N, k: 0, m: 1, o: 0, luz: 1, tam: 2, rato: [0, 0], alvo: [0, 0], toque: 0, toqueAlvo: 0, onda: 0, centro: [0, 0], par: [null, null, null, null], fundo: [.0235, .0392, .0353] };
-  function medir() { e.W = innerWidth; e.H = innerHeight; e.dpr = Math.min(devicePixelRatio || 1, 1.75); tela.width = e.W * e.dpr; tela.height = e.H * e.dpr; gl.viewport(0, 0, tela.width, tela.height); e.tam = (e.W > 900 ? 2 : 1.7) * Math.max(1, Math.sqrt(e.W * e.H / 1.5e6)) * e.engrossa; } e.engrossa = 1; medir();
+  // a altura é a maior que a tela pode ter e fica fixa: no celular, a barra do navegador aparece e some sem esticar o desenho
+  function medir() { tela.style.height = ''; e.W = tela.clientWidth || innerWidth; e.H = Math.max(tela.clientHeight, innerHeight); tela.style.height = `${e.H}px`; e.dpr = Math.min(devicePixelRatio || 1, 1.75); tela.width = e.W * e.dpr; tela.height = e.H * e.dpr; gl.viewport(0, 0, tela.width, tela.height); e.tam = (e.W > 900 ? 2 : 1.7) * Math.max(1, Math.sqrt(e.W * e.H / 1.5e6)) * e.engrossa; } e.engrossa = 1; medir();
   /* guarda uma forma na placa: [x, y, r, g, b] por ponto */
   function guardar(f, buf) { const d = new Float32Array(N * 5); for (let i = 0; i < N; i++) { const j = ordem[i] * 5; for (let c = 0; c < 5; c++) d[i * 5 + c] = f[j + c]; } const b = buf || gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); return b; }
   function liga(i, b) { if (e.par[i] === b) return; e.par[i] = b; gl.bindBuffer(gl.ARRAY_BUFFER, b); for (const [n, q, off] of [['a', 2, 0], ['c', 3, 8]]) { const l = A(n + i); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, q, gl.FLOAT, false, 20, off); } }
   let ant = 0, soma = 0, qt = 0;
   function pintar(n) {
-    const dt = Math.min(50, n - ant); ant = n; if (!calmo && dt < 50) { soma += dt; if (++qt === 45) { if (soma / qt > 26 && e.desenha > N * .3) { e.desenha = Math.floor(e.desenha * .7); e.engrossa *= 1.17; e.precisa = true; } soma = qt = 0; } }
+    const dt = Math.min(50, n - ant); ant = n; if (!calmo && dt < 50) { soma += dt; if (++qt === 45) { if (soma / qt > 38 && e.desenha > N * .3) { e.desenha = Math.floor(e.desenha * .7); e.engrossa *= 1.17; e.precisa = true; } soma = qt = 0; } }
     for (const i of [0, 1]) e.rato[i] += (e.alvo[i] - e.rato[i]) * .16; e.toque += (e.toqueAlvo - e.toque) * .08;
     gl.clearColor(...e.fundo, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.tela, e.W, e.H); gl.uniform2fv(u.rato, e.rato); gl.uniform2fv(u.centro, e.centro);
     for (const q of ['k', 'm', 'o', 'tam', 'dpr', 'toque', 'onda', 'luz']) gl.uniform1f(u[q], e[q]); gl.uniform1f(u.t, calmo ? 0 : n / 1000); gl.drawArrays(gl.POINTS, 0, e.desenha);
