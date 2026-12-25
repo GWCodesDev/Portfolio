@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://gwcodesdev.github.io data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://gwcodesdev.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinheta com o nome ou a logo da sua marca | GW Codes</title>
+<meta name="description" content="Escreva o nome ou envie a logo da sua marca e veja uma abertura animada pronta para baixar em vídeo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334d399'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%2304150e'%3EGW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="vinheta.css">
+<script src="../assets/movimento.js"></script>
+</head>
+<body>
+<header><a href="../">GW Codes</a><span class="ali"><button id="som" aria-pressed="false">Ligar o som</button><a class="contrata" id="contrata" href="https://wa.me/5569999047076">Contratar<span class="longo"> uma animação</span></a></span></header>
+<main>
+  <h1 class="so-leitor">Vinheta animada com o nome da sua marca</h1>
+  <div class="palco" id="palco"><canvas id="tela" role="img" aria-label="Prévia da vinheta"></canvas></div>
+  <form class="mesa" id="mesa">
+    <div class="tempo"><button type="button" id="toca" aria-label="Tocar"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="ic" d="M5 3l12 7-12 7z"/></svg></button><input type="range" id="agulha" min="0" max="1000" value="0" aria-label="Posição na vinheta"><output id="rel">0,0 s</output></div>
+    <div class="campos">
+      <div class="campo nome"><label for="nome">Nome da marca</label><input id="nome" name="nome" type="text" maxlength="28" value="Sua marca" autocomplete="off" spellcheck="false"></div>
+      <div class="campo envia"><span class="rot">Ou a sua logo</span><label class="arquivo"><input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span id="logo-t">Escolher imagem</span></label><button type="button" id="sem-logo" hidden>Tirar a logo</button></div>
+      <fieldset class="campo"><legend>Movimento</legend><div class="estilos" id="estilos"></div></fieldset>
+      <fieldset class="campo"><legend>Cor</legend><div class="cores" id="cores"></div></fieldset>
+      <fieldset class="campo"><legend>Formato</legend><div class="formatos"><label><input type="radio" name="formato" value="deitado" checked><span><i style="width:30px;height:17px"></i>YouTube</span></label><label><input type="radio" name="formato" value="em-pe"><span><i style="width:15px;height:26px"></i>Reels</span></label></div></fieldset>
+      <button type="button" class="botao" id="baixar">Baixar o vídeo</button>
+    </div>
+    <p id="aviso" role="status"></p>
+  </form>
+</main>
+<footer data-mov><p class="criado">Criado por <em>GWCodes</em></p></footer>
+<script type="module" src="vinheta-pagina.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://gwcodesdev.github.io data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://gwcodesdev.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedidos | Nena Bolos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a3262e'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="loja.css"><link rel="stylesheet" href="painel.css">
+<script src="../assets/movimento.js"></script>
+</head>
+<body class="adm">
+<p class="demo">Painel de demonstração feito pela <a href="../" target="_top">GW Codes</a>. Clientes e pedidos são fictícios.</p>
+<header><span class="marca">Nena Bolos</span><nav><a href="./">Ver a loja</a></nav></header>
+<main><div class="dias" id="dias" role="group" aria-label="Dia da retirada"></div>
+<div class="corpo"><section><h1 id="titulo"></h1><ol id="lista"></ol></section><aside><h2>Para a cozinha</h2><ul id="cozinha"></ul><p id="soma"></p></aside></div>
+<button id="zerar" class="liga-mov">Voltar aos pedidos de exemplo</button></main>
+<div class="novo" id="novo" role="status"></div>
+<script type="module" src="painel.js"></script>
+<footer data-mov><p class="criado">Criado por <em>GWCodes</em></p></footer>
+</body>
+</html>

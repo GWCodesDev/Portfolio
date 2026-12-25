@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://gwcodesdev.github.io data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://gwcodesdev.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nena Bolos | Encomenda de bolos</title>
+<meta name="description" content="Loja de demonstração da GW Codes: escolha um bolo, marque a retirada e acompanhe o pedido.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a3262e'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="loja.css">
+<script src="../assets/movimento.js"></script>
+</head>
+<body>
+<p class="demo">Loja de demonstração feita pela <a href="../" target="_top">GW Codes</a>. Nenhum pedido é real.</p>
+<header>
+  <a class="marca" href="#/">Nena Bolos</a>
+  <nav aria-label="Menu"><a href="#/" data-ir="bolos">Bolos</a><a href="#/" data-ir="encomendar">Como encomendar</a><a href="#/pedido" id="nav-pedido" hidden>Meu pedido</a></nav>
+</header>
+<main id="tela" tabindex="-1"></main>
+<footer data-mov><p>Nena Bolos é uma marca fictícia, criada por Gabriel William para mostrar um sistema de encomendas.</p><p><a href="painel.html">Painel da confeitaria</a> <a href="creditos.html">Créditos das fotos</a></p><p class="criado">Criado por <em>GWCodes</em></p></footer>
+<script type="module" src="loja.js"></script>
+</body>
+</html>
