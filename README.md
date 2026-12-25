@@ -1,6 +1,6 @@
 # Portfólio de Gabriel William (GW Codes)
 
-Site estático, sem etapa de montagem. Cada envio para a `main` publica em https://gwcodesdev.github.io/Portfolio/. O site anterior está na branch `site-antigo`. Para ver no computador, rode `python -m http.server 5480` aqui dentro e abra http://localhost:5480.
+Site estático, sem etapa de montagem. Cada envio para a `main` publica em https://gwcodes.com.br/ (domínio no Registro.br, hospedagem no GitHub Pages). O site anterior está na branch `site-antigo`. Para ver no computador, rode `python -m http.server 5480` aqui dentro e abra http://localhost:5480.
 
 - `index.html`, `portfolio.css`, `portfolio.js`: a página principal. Textos com classe `c` aparecem para cliente, com classe `r` para recrutador.
 - `assets/pontos.js`: tela de pontos de luz em WebGL.
