@@ -5,8 +5,9 @@
   if (pede && liga !== '1') raiz.classList.add('calmo');
   if (!pede || window !== top) return;
   addEventListener('DOMContentLoaded', () => {
+    const lugares = [...document.querySelectorAll('[data-mov]')].filter(l => l.dataset.mov !== 'ligar' || raiz.classList.contains('calmo')); for (const l of lugares.length ? lugares : [document.body]) {
     const b = document.createElement('button'); b.className = 'liga-mov'; b.textContent = raiz.classList.contains('calmo') ? 'Ligar animações' : 'Desligar animações';
     b.onclick = () => { try { localStorage.setItem('gw-movimento', raiz.classList.contains('calmo') ? '1' : '0'); sessionStorage.removeItem('viu-abertura'); } catch { /* ok */ } scrollTo(0, 0); location.reload(); };
-    (document.querySelector('[data-mov]') || document.body).append(b);
+    l.append(b); }
   });
 })();

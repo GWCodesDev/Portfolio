@@ -21,4 +21,4 @@ html.calmo{scroll-behavior:auto}.calmo *,.calmo *::before,.calmo *::after{animat
 .liga-mov{min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 /* assinatura no fim de todas as páginas, igual à do GBaixa */
 @font-face{font-family:"Instrument Serif";src:url(instrument-serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
-.criado{flex:0 0 100%;order:9;margin:0;text-align:center;font-size:16px}.criado em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.35em;letter-spacing:0}
+.criado{flex:0 0 100%;order:9;margin:0;text-align:center;font-size:13px;letter-spacing:.02em;color:var(--assina-f,#6b6b6b)}.criado em{color:var(--assina,#2b2b2b);font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.25em;letter-spacing:0}

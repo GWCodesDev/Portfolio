@@ -33,3 +33,4 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .creditos{padding:40px var(--lado) 80px;max-width:46em}.creditos h1{font-size:52px;margin:40px 0 16px}.creditos ul{display:grid;gap:10px;margin-top:24px}
 @media (max-width:820px){.agenda{grid-template-columns:minmax(0,1fr)}.agenda figure{position:relative;height:52svh}.ficha{left:14px;right:14px;bottom:14px;padding:14px 16px}.recibo{grid-template-columns:minmax(0,1fr)}.fecha .botao{width:100%}.serv label span{padding:14px}}
 @media (max-width:480px){.dados{grid-template-columns:minmax(0,1fr)}.nova dl div{grid-template-columns:78px minmax(0,1fr)}.loja li{grid-template-columns:44px minmax(0,1fr);padding:14px}}
+footer{--assina-f:#9fbccd;--assina:#e3f1fa}
