@@ -52,7 +52,7 @@ const DESENHO = {
     for (let i = -q; i <= q; i++) { const id = i - Math.floor(anda / p), y = i * p + (anda % p), centro = id === 0 && anda < p * .5; const fim = i === 0 && anda < p; if (fim) { x.fillStyle = c.b; escreve(x, b, y); } else { x.strokeStyle = (((id % 3) + 3) % 3) === 1 ? c.c : c.b; x.globalAlpha = 1 - foge; escreve(x, b, y + Math.sign(y) * foge * h * .4, 'strokeText'); x.globalAlpha = 1; } void centro; }
   },
   contorno(x, w, h, t, nome, c) {
-    fundo(x, w, h, c.a); const b = bloco(x, w, h, nome), k = meio(fase(t, .05, 1.7)), L = b.px * 5; x.lineWidth = Math.max(2, b.px * .018); x.lineJoin = 'round'; x.strokeStyle = c.b; x.setLineDash([L * k, L]); if (k > 0) escreve(x, b, 0, 'strokeText'); x.setLineDash([]);
+    fundo(x, w, h, c.a); const b = bloco(x, w, h, nome), k = meio(fase(t, .05, 1.7)), L = b.px * 7; x.lineWidth = Math.max(2, b.px * .018); x.lineJoin = 'round'; x.strokeStyle = c.b; x.setLineDash(k < 1 ? [L * k, L] : []); if (k > 0) escreve(x, b, 0, 'strokeText'); x.setLineDash([]);
     const m = meio(fase(t, 1.55, .85)); if (m > 0) { const v = h * .35, f = -v + (w + v * 2) * m; x.save(); x.beginPath(); x.moveTo(-v, 0); x.lineTo(f + v, 0); x.lineTo(f, h); x.lineTo(-v, h); x.clip(); x.fillStyle = c.b; escreve(x, b); x.restore(); if (m < 1) { x.fillStyle = c.c; x.beginPath(); x.moveTo(f + v, 0); x.lineTo(f + v + w * .035, 0); x.lineTo(f + w * .035, h); x.lineTo(f, h); x.fill(); } }
   },
 };
