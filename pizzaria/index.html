@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://gwcodesdev.github.io data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://gwcodesdev.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meia Volta | Pizza meio a meio</title>
+<meta name="description" content="Monte a pizza meio a meio e veja o pedido pronto para o WhatsApp. Projeto conceitual da GW Codes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8321f'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="pizzaria.css">
+<script src="../assets/movimento.js"></script>
+</head>
+<body>
+<header><a class="marca" href="./">Meia Volta</a><p>Aberta das 18h às 23h30</p></header>
+<main>
+<form id="form" novalidate>
+  <div class="mesa"><canvas id="pizza" role="img" aria-label="Pizza montada com os sabores escolhidos"></canvas></div>
+  <div class="monta">
+    <h1>Meia <span id="n0"></span>, meia <span id="n1"></span></h1>
+    <div class="metades" role="group" aria-label="Metade que você está escolhendo"><button type="button" data-h="0" aria-pressed="true"></button><button type="button" data-h="1" aria-pressed="false"></button></div>
+    <div class="sabores" id="sabores" role="group" aria-label="Sabores"></div>
+    <fieldset class="op"><legend>Tamanho</legend><div id="tam"></div></fieldset>
+    <fieldset class="op"><legend>Borda</legend><div id="borda"></div></fieldset>
+  </div>
+  <section class="entrega" id="entrega"><div>
+    <h2>Para onde vai?</h2>
+    <fieldset class="op"><legend class="so-leitor">Entrega ou retirada</legend><div id="modo"></div></fieldset>
+    <div class="dados">
+      <label for="nome">Nome<input id="nome" type="text" maxlength="40" autocomplete="name"><small class="erro" hidden>Escreva o seu nome.</small></label>
+      <label for="rua" class="so-entrega">Rua e número<input id="rua" type="text" maxlength="70" autocomplete="street-address"><small class="erro" hidden>Escreva o endereço da entrega.</small></label>
+      <label for="ref" class="so-entrega">Ponto de referência (opcional)<input id="ref" type="text" maxlength="60" autocomplete="off" placeholder="Portão verde, ao lado do mercado"></label>
+    </div>
+    <fieldset class="op"><legend>Pagamento</legend><div id="paga"></div></fieldset>
+    <label for="troco" class="troco" hidden>Troco para quanto? (opcional)<input id="troco" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="100"></label>
+  </div>
+  <aside class="zap"><p class="topo">Como o pedido chega no WhatsApp da pizzaria</p><div class="conversa" id="conversa" aria-live="polite"></div></aside></section>
+  <div class="conta"><p><output id="total"></output><span id="resumo"></span></p><button class="botao" id="botao" type="submit">Continuar</button></div>
+</form>
+</main>
+<footer data-mov><p>Meia Volta é uma marca fictícia, criada por Gabriel William. Preços de exemplo, nenhum pedido é enviado. <a href="creditos.html">Créditos das fotos</a></p><p class="criado">Criado por <em>GWCodes</em></p></footer>
+<script type="module" src="pizzaria.js"></script>
+</body>
+</html>

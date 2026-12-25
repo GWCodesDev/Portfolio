@@ -1,0 +1,24 @@
+/* Base comum: fonte, cores e botões da GW Codes */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--preto:#050505;--branco:#fff;--cinza:#b4b9c6;--rosa:#ffe3e4;--vinho:#4b1020;--vermelho:#c2183f;--lado:clamp(20px,5vw,80px);--sai:cubic-bezier(.2,.8,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,fieldset,ol,ul,dl,dd{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1,h2,h3{font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img,canvas,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;font-weight:650;font-size:18px;text-decoration:none;transition:transform .25s var(--sai),background-color .2s,color .2s}
+.botao:hover{transform:translateY(-2px)}.botao:active{transform:scale(.97)}
+[hidden]{display:none!important}
+html.calmo{scroll-behavior:auto}.calmo *,.calmo *::before,.calmo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.liga-mov{min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* assinatura no fim de todas as páginas, igual à do GBaixa */
+@font-face{font-family:"Instrument Serif";src:url(instrument-serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+.criado{flex:0 0 100%;order:9;margin:0;text-align:center;font-size:16px}.criado em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.35em;letter-spacing:0}

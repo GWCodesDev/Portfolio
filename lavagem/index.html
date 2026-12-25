@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://gwcodesdev.github.io data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://gwcodesdev.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enxágue | Lavagem e estética automotiva</title>
+<meta name="description" content="Limpe a espuma e agende a lavagem do carro. Projeto conceitual da GW Codes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306243f'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='%23ffd02e'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="lavagem.css">
+<script src="../assets/movimento.js"></script>
+</head>
+<body>
+<main>
+<section class="abre" id="inicio">
+  <img class="reserva" src="https://images.unsplash.com/photo-1508974491678-7ec251d629fd?w=1100&amp;q=74&amp;auto=format" alt="">
+  <canvas id="tela" role="img" aria-label="Carro esportivo vermelho coberto de espuma"></canvas>
+  <header><a class="marca" href="#inicio">Enxágue</a><a href="#agenda">Agendar</a></header>
+  <div class="fala" id="fala" aria-live="polite">
+    <h1 id="titulo">Passe a mão na espuma</h1><p id="texto">Tem um carro limpo aí embaixo.</p>
+    <div class="acoes"><button class="botao" id="tudo">Enxaguar tudo</button><a class="botao" id="ir" href="#agenda" hidden>Escolher a lavagem</a><button class="outro" id="sujar" hidden>Sujar de novo</button></div>
+  </div>
+</section>
+<section class="agenda" id="agenda">
+  <figure><img id="foto" src="https://images.unsplash.com/photo-1565689876697-e467b6c54da2?w=1000&amp;q=74&amp;auto=format" alt="Roda vermelha sendo escovada com espuma" loading="lazy">
+    <figcaption class="ficha" id="ficha" aria-live="polite"></figcaption></figure>
+  <form id="form" novalidate>
+    <h2>Agende a lavagem</h2><p class="abre-h">Segunda a sábado, das 8h às 18h. Você paga na loja.</p>
+    <fieldset class="tam"><legend>O que vamos lavar?</legend><div id="tamanhos"></div></fieldset>
+    <fieldset class="serv"><legend>Que tipo de lavagem?</legend><div id="servicos"></div></fieldset>
+    <fieldset class="dia"><legend>Que dia?</legend><div id="dias"></div></fieldset>
+    <fieldset class="hora"><legend>Que horas?</legend><div id="horas"></div></fieldset>
+    <fieldset class="dados"><legend>Seus dados</legend>
+      <label for="nome">Nome<input id="nome" name="nome" type="text" autocomplete="name" maxlength="40" aria-describedby="e-nome"><small class="erro" id="e-nome" hidden>Escreva o seu nome.</small></label>
+      <label for="whats">WhatsApp<input id="whats" name="whats" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="(00) 00000-0000" aria-describedby="e-whats"><small class="erro" id="e-whats" hidden>Coloque o número com o DDD.</small></label>
+      <label for="modelo">Modelo e cor<input id="modelo" name="modelo" type="text" autocomplete="off" maxlength="30" placeholder="Onix prata" aria-describedby="e-modelo"><small class="erro" id="e-modelo" hidden>Diga qual é o veículo.</small></label>
+      <label for="placa">Placa<input id="placa" name="placa" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC1D23" aria-describedby="e-placa"><small class="erro" id="e-placa" hidden>A placa tem 3 letras e 4 números, ou o padrão Mercosul.</small></label>
+    </fieldset>
+    <fieldset class="tam"><legend>Enquanto a gente lava</legend><div id="espera"></div></fieldset>
+    <label class="recado" for="recado"><b>Recado para a loja</b> (opcional)<textarea id="recado" name="recado" rows="2" maxlength="140" placeholder="Tem um arranhão na porta direita"></textarea></label>
+    <div class="fecha"><p><output id="valor"></output><span id="pronto"></span></p><button class="botao" type="submit">Reservar horário</button></div>
+    <p class="nota">Demonstração com valores e horários de exemplo. Nada é enviado nem guardado.</p>
+  </form>
+  <div class="recibo" id="recibo" tabindex="-1" hidden></div>
+</section>
+</main>
+<footer data-mov><p>Enxágue é uma marca fictícia, criada por Gabriel William. <a href="creditos.html">Créditos das fotos</a></p><p class="criado">Criado por <em>GWCodes</em></p></footer>
+<script type="module" src="lavagem.js"></script>
+</body>
+</html>
