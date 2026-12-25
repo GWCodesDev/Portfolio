@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-modo="cliente">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data: blob:; media-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com data: blob:; media-src 'self' blob:; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; frame-src 'self'; connect-src 'self' https://api.github.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel William | Sites e sistemas para empresas</title>
 <meta name="google-site-verification" content="3DsrT-ExFM6X9fRrDt5tR8CCS8mUamc6qfYkJjAOmnY">
@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334d399'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%2304150e'%3EGW%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="portfolio.css">
-<script src="assets/movimento.js"></script>
+<script src="assets/movimento.js"></script><script src="assets/visitas.js"></script>
 </head>
 <body>
 <a class="pula" href="#nexus">Pular para os projetos</a>
@@ -110,10 +110,11 @@
   <div class="lado"><div class="c"><h3>Como funciona</h3><ol class="passos"><li><b>Você me chama</b>Respondo em até um dia.</li><li><b>Eu mando a proposta</b>Com o prazo e o valor.</li><li><b>Você aprova</b>Eu faço, e o site vai ao ar.</li></ol></div>
     <dl class="dados"><div class="r"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/gwcodes/">gwcodes</a></dd></div><div class="r"><dt>GitHub</dt><dd><a href="https://github.com/GWCodesDev">GWCodesDev</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/5569999047076">(69) 99904-7076</a></dd></div><div class="c"><dt>Instagram</dt><dd><a id="insta" href="https://www.instagram.com/gwcodes1/">@gwcodes</a></dd></div><div><dt>E-mail</dt><dd><a id="mail" href="mailto:gabrielgwcodes@gmail.com">gabrielgwcodes@gmail.com</a></dd></div></dl></div>
 </div>
-<footer data-mov><p>Fotos: <a href="confeitaria/creditos.html">bolos</a>, <a href="pizzaria/creditos.html">pizza</a> e <a href="lavagem/creditos.html">lava-rápido</a></p><p class="criado">Criado por <em>GWCodes</em></p></footer></section>
+<footer data-mov><p>Fotos: <a href="confeitaria/creditos.html">bolos</a>, <a href="pizzaria/creditos.html">pizza</a> e <a href="lavagem/creditos.html">lava-rápido</a></p><p><a href="privacidade.html">Privacidade</a></p><p class="criado">Criado por <em>GWCodes</em></p></footer></section>
 </main>
 
 <div class="doca" id="doca">
+  <div class="aviso" role="region" aria-label="Cookies"><p><a href="privacidade.html">Cookies</a> para contar visitas?</p><button data-cookies="1">Aceitar</button><button data-cookies="0">Recusar</button></div>
   <div id="saida" role="log" aria-live="polite" hidden></div>
   <form id="linha" autocomplete="off"><span class="r" aria-hidden="true">gw&gt;</span><label class="so-leitor" for="cmd">Nome do seu negócio</label><input id="cmd" type="text" maxlength="28" spellcheck="false" autocapitalize="words" enterkeyhint="go"><button type="submit"><span class="c">Ver na tela</span><span class="r">Enter</span></button><button type="button" id="ajuda" class="r">Comandos</button></form>
 </div>

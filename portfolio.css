@@ -73,6 +73,10 @@ h1,h2{font-size:clamp(38px,5vw,84px);letter-spacing:-.045em;line-height:.98}h1{f
 .passos{display:grid;gap:14px;font-size:18px;color:#cfdcd6}.passos li{position:relative;padding-left:32px}.passos li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--sinal)}.passos li:not(:last-child)::after{content:"";position:absolute;left:6px;top:21px;bottom:-21px;width:2px;background:#2b6b53}.passos b{display:block;font-size:22px;color:#fff;font-weight:650}
 footer{padding:clamp(28px,5vh,52px) var(--lado) 18px;display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center;color:var(--meio);font-size:16px}footer a{display:inline-block;padding:8px 0}footer{--assina-f:#83978e;--assina:#dfece6}
 
+/* aviso de cookies: faixa fina embaixo do campo, sem empurrar o texto */
+.aviso{display:none}.avisa:not(.digitando) .doca{padding-bottom:36px}.avisa:not(.digitando) .aviso{position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;gap:4px;height:30px;background:#0f1a17;color:#b9c9c2;font:400 13px/1 Archivo,Arial,sans-serif}.aviso p{margin-right:4px}.aviso button{height:30px;padding:0 9px;font-weight:650;color:var(--claro)}.aviso button:hover{color:#fff;text-decoration:underline}
+.privado{max-width:720px;margin:0 auto;padding:40px var(--lado);display:grid;gap:14px}.privado h1{font-size:clamp(40px,7vw,64px);margin:18px 0 6px}.privado h2{font-size:24px;margin-top:18px}.privado p{color:#d5e2dc}.privado .acoes{display:flex;gap:10px;flex-wrap:wrap}
+
 /* terminal */
 .doca{position:fixed;inset:auto 0 0;z-index:9;padding:0 var(--lado) 12px;transition:transform .4s var(--sai),visibility .4s}[data-modo=recrutador] .doca{font-family:var(--mono)}.no-fim:not(.digitando) .doca:not(:focus-within){transform:translateY(110%);visibility:hidden}
 #linha{display:flex;align-items:center;gap:12px;height:58px;background:#0f1a17;border-radius:12px;padding:0 8px 0 20px;box-shadow:0 0 0 1px #29403a;transition:box-shadow .2s}#linha:focus-within{box-shadow:0 0 0 2px var(--sinal)}
